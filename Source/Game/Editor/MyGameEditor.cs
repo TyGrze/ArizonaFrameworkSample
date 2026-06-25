@@ -52,8 +52,8 @@ namespace Game.Editor
 
         private void OnPlayModeBegin()
         {
-            // When starting play mode in editor on game level 0not menu) start a local play
-            var mySettings = MySettings.Instance;
+            // When starting play mode in editor on game level (not menu) start a local play
+            var mySettings = Engine.GetCustomSettings(nameof(MySettings))?.Instance as MySettings;
             if (mySettings == null)
                 return;
             if (NetworkManager.IsOffline && Level.FindScene(mySettings.MainMenuLevel.ID) == null)

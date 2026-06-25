@@ -39,7 +39,7 @@ namespace Game
         private void OnNetworkStateChanged()
         {
 #if FLAX_EDITOR
-            // Skip level transitions when editor starts/end splay mode
+            //eSkip level transitions when editor starts/end splay mode
             var playingState = FlaxEditor.Editor.Instance.StateMachine.PlayingState;
             if (playingState.IsPlayModeStarting || playingState.IsPlayModeEnding)
                 return;

@@ -1,28 +1,17 @@
-using System;
 using FlaxEngine;
 
 namespace Game
 {
     /// <summary>
-    /// Custom game settings.
+    /// Managed-side accessor for the settings (data is defined in C++ MySettings).
     /// </summary>
-    public class MySettings
+    /// <remarks>
+    /// Temporary shim: C# consumers (LevelsManager, MyGameEditor, ExitOnEsc) use
+    /// <see cref="Instance"/>. Settings types don't expose static methods through the
+    /// C++ bindings, so this lives here until those consumers are ported to C++.
+    /// </remarks>
+    partial class MySettings
     {
-        /// <summary>
-        /// The main menu level asset.
-        /// </summary>
-        public SceneReference MainMenuLevel;
-
-        /// <summary>
-        /// The main game level.
-        /// </summary>
-        public SceneReference GameLevel;
-
-        /// <summary>
-        /// Prefab with UI for the pause menu.
-        /// </summary>
-        public Prefab PauseMenuPrefab;
-
         /// <summary>
         /// Gets the instance of the settings from Game Settings asset.
         /// </summary>

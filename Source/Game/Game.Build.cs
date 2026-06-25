@@ -8,7 +8,7 @@ public class Game : GameModule
     {
         base.Setup(options);
 
-        BuildNativeCode = false; // Enable this to use C++ scripts
+        BuildNativeCode = true; // Enable this to use C++ scripts
         Tags["Network"] = string.Empty; // Hint usage of networking features in code (eg. Replication/RPC)
         options.ScriptingAPI.IgnoreMissingDocumentationWarnings = true;
         options.PublicDependencies.Add("ArizonaFramework");
